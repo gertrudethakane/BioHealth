@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Thick stroke circle — used as the outer pulsing glow halo around the scanner.
+    Set backgroundTint with ~20 % alpha for the glow colour, e.g.
+      Scanning → #3300B4D8   Capturing → #3300E676   Blurry → #33FF5252
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <stroke
+        android:width="18dp"
+        android:color="#FFFFFF" />
+</shape>

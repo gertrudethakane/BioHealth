@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#D85A30</color>
+    <color name="primary_dark">#993C1D</color>
+    <color name="background">#F5F5F0</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#EEEEEA</color>
+    <color name="text_primary">#1A1A1A</color>
+    <color name="text_secondary">#888888</color>
+    <color name="green_light">#EAF3DE</color>
+    <color name="green_dark">#3B6D11</color>
+    <color name="error">#E24B4A</color>
+
+    <!-- Biometric scanner dark theme -->
+    <color name="scanner_bg">#0D0D0D</color>
+    <color name="scanner_surface">#1A1A1A</color>
+    <color name="scanner_cyan">#00B4D8</color>
+    <color name="scanner_cyan_glow">#3300B4D8</color>
+    <color name="scanner_green">#00C853</color>
+    <color name="scanner_green_glow">#3300C853</color>
+    <color name="scanner_yellow">#FFD600</color>
+    <color name="scanner_yellow_glow">#33FFD600</color>
+    <color name="scanner_red">#FF5252</color>
+    <color name="scanner_red_glow">#33FF5252</color>
+    <color name="scanner_idle">#444444</color>
+    <color name="scanner_idle_glow">#22FFFFFF</color>
+</resources>

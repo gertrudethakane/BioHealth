@@ -1,0 +1,53 @@
+{
+  "verification": {
+    "accuracy": 0.9876458476321208,
+    "eer": 0.015297126905044929,
+    "eer_threshold": 0.9223043523021327,
+    "far_at_eer": 0.01580135440180587,
+    "frr_at_eer": 0.014792899408283988,
+    "cv_mean": 0.9864377682403432,
+    "cv_std": 0.002841707357467269,
+    "total_pairs": 5825,
+    "genuine_pairs": 4055,
+    "impostor_pairs": 1770,
+    "feature_vector_dim": 128,
+    "fnir_at_fpir": {
+      "FPIR=0.1%": {
+        "fnir": 0.166667,
+        "threshold": 0.988052
+      },
+      "FPIR=1.0%": {
+        "fnir": 0.166667,
+        "threshold": 0.988052
+      },
+      "FPIR=10.0%": {
+        "fnir": 0.0,
+        "threshold": 0.014487
+      }
+    },
+    "hyperparameters": {
+      "C": 100.0,
+      "gamma": "scale",
+      "class_weight": "balanced",
+      "kernel": "rbf"
+    }
+  },
+  "identification": {
+    "rank1_accuracy": 0.6751592356687898,
+    "rank5_accuracy": 0.9554140127388535,
+    "cv_mean": 0.6284317460317461,
+    "cv_std": 0.013567610713336096,
+    "n_subjects": 60,
+    "total_samples": 627,
+    "k_neighbors": 11,
+    "hyperparameters": {
+      "metric": "euclidean",
+      "n_neighbors": 11,
+      "weights": "uniform"
+    },
+    "rejection_threshold": 0.45,
+    "grid_best_cv_score": 0.5617,
+    "lda_components": 39,
+    "lda_variance_ratio": 1.0
+  }
+}

@@ -1,0 +1,2 @@
+-keep class com.fingerscan.app.** { *; }
+-keep class androidx.camera.** { *; }

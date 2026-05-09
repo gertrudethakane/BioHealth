@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — FingerScan</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="login">
+
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="login-logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/>
+        </svg>
+      </div>
+      <div class="login-title">FingerScan</div>
+      <div class="login-tagline">Fingerprint Biometric Authentication System</div>
+    </div>
+
+    <div id="loginAlert"></div>
+
+    <form id="loginForm" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="apiKeyInput">API Key</label>
+        <input
+          id="apiKeyInput"
+          type="password"
+          class="form-control"
+          placeholder="Enter your API key…"
+          autocomplete="current-password"
+          spellcheck="false"
+          required
+        >
+        <div class="form-hint">Your API key is set in the Flask server's <code>.env</code> file under <code>API_KEY</code>.</div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block btn-lg" id="loginBtn" style="margin-top:8px">
+        Sign In
+      </button>
+    </form>
+
+    <div class="divider"></div>
+    <p style="text-align:center;font-size:12px;color:var(--text-3)">
+      Make sure Flask is running on <strong style="color:var(--text-2)">http://localhost:5000</strong>
+    </p>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="js/api.js"></script>
+<script>
+  // If already logged in, go to dashboard
+  if (API.isLoggedIn()) window.location.href = 'dashboard.html';
+
+  function showLoginAlert(msg, type = 'danger') {
+    document.getElementById('loginAlert').innerHTML =
+      `<div class="alert alert-${type}" style="margin-bottom:16px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <div>${msg}</div>
+      </div>`;
+  }
+
+  document.getElementById('loginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const key = document.getElementById('apiKeyInput').value.trim();
+    if (!key) { showLoginAlert('Please enter your API key.'); return; }
+
+    const btn = document.getElementById('loginBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner" style="border-top-color:#fff"></span> Verifying…';
+    document.getElementById('loginAlert').innerHTML = '';
+
+    try {
+      const valid = await API.validateApiKey(key);
+      if (valid) {
+        API.setApiKey(key);
+        window.location.href = 'dashboard.html';
+      } else {
+        showLoginAlert('Invalid API key or server returned an error. Check your <code>.env</code> file.');
+        btn.disabled = false;
+        btn.innerHTML = 'Sign In';
+      }
+    } catch {
+      showLoginAlert('Cannot connect to the server. Is Flask running on <strong>localhost:5000</strong>?', 'warning');
+      btn.disabled = false;
+      btn.innerHTML = 'Sign In';
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enroll — FingerScan</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="enroll">
+<script src="js/api.js"></script>
+<script src="js/shell.js"></script>
+
+  <div class="page-header">
+    <h1>Enroll Person</h1>
+    <p>Register a new fingerprint in the gallery</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start" class="enroll-grid">
+
+    <!-- Left: Form -->
+    <div class="card">
+      <div class="card-header"><div class="card-title">Personal Details</div></div>
+
+      <form id="enrollForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="enrollName">Full Name <span>*</span></label>
+            <input id="enrollName" type="text" class="form-control" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="enrollPersonId">Person ID</label>
+            <input id="enrollPersonId" type="text" class="form-control" placeholder="Auto-generated">
+            <div class="form-hint">Leave blank to auto-generate</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="enrollPhone">Phone</label>
+            <input id="enrollPhone" type="tel" class="form-control" placeholder="+1-555-0123">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="enrollEmail">Email</label>
+            <input id="enrollEmail" type="email" class="form-control" placeholder="john@example.com">
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Drop zone -->
+        <div class="form-group">
+          <label class="form-label">Fingerprint Image <span>*</span></label>
+          <div class="drop-zone" id="enrollDropZone">
+            <input type="file" accept="image/*,.tif,.tiff,.bmp" id="enrollFileInput">
+            <div class="drop-zone-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/></svg>
+            </div>
+            <img class="drop-zone-preview" id="enrollPreview" alt="Preview">
+            <div class="drop-zone-text">Drop fingerprint image here</div>
+            <div class="drop-zone-hint">or click to browse · TIF, BMP, PNG, JPG</div>
+            <div class="drop-zone-filename" id="enrollFilename"></div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+          <button type="button" class="btn btn-outline" id="enrollQualityBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Check Quality
+          </button>
+        </div>
+
+        <!-- Quality result -->
+        <div id="enrollQualitySection" class="hidden" style="margin-bottom:16px"></div>
+
+        <div id="enrollAlert"></div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="enrollSubmitBtn">
+          Enroll Person
+        </button>
+      </form>
+    </div>
+
+    <!-- Right: Result -->
+    <div>
+      <div id="enrollResultSection" class="hidden"></div>
+
+      <!-- Tips card -->
+      <div class="card card-accent" style="margin-top:0" id="enrollTipsCard">
+        <div class="card-title" style="margin-bottom:12px">📋 Image Requirements</div>
+        <ul style="display:flex;flex-direction:column;gap:8px;color:var(--text-2);font-size:13px">
+          <li style="display:flex;align-items:flex-start;gap:8px">
+            <span style="color:var(--primary);margin-top:1px">✓</span>
+            Minimum 150 × 150 pixels
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:8px">
+            <span style="color:var(--primary);margin-top:1px">✓</span>
+            Full fingerprint visible
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:8px">
+            <span style="color:var(--primary);margin-top:1px">✓</span>
+            Good ridge contrast (check quality before enrolling)
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:8px">
+            <span style="color:var(--primary);margin-top:1px">✓</span>
+            Supported: TIF, BMP, PNG, JPG
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:8px">
+            <span style="color:var(--warning);margin-top:1px">!</span>
+            Enroll multiple images per person for better accuracy
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+</div></div>
+<div id="toast-container"></div>
+<script src="js/app.js"></script>
+<style>
+  @media (max-width: 768px) { .enroll-grid { grid-template-columns: 1fr !important; } }
+  .hidden { display: none !important; }
+</style>
+</body>
+</html>

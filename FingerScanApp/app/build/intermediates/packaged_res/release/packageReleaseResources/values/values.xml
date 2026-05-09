@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#F5F5F0</color>
+    <color name="error">#E24B4A</color>
+    <color name="green_dark">#3B6D11</color>
+    <color name="green_light">#EAF3DE</color>
+    <color name="primary">#D85A30</color>
+    <color name="primary_dark">#993C1D</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#EEEEEA</color>
+    <color name="text_primary">#1A1A1A</color>
+    <color name="text_secondary">#888888</color>
+    <string name="app_name">Finger Scan</string>
+    <style name="AppTheme" parent="Theme.MaterialComponents.Light.DarkActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primary_dark</item>
+        <item name="colorAccent">@color/primary</item>
+        <item name="android:windowBackground">@color/background</item>
+    </style>
+</resources>

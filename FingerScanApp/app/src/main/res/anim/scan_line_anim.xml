@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Animates the scan line vertically within the scan box.
+    Start the animation in CaptureActivity:
+        View scanLine = findViewById(R.id.scan_line);
+        Animation anim = AnimationUtils.loadAnimation(this, R.anim.scan_line_anim);
+        scanLine.startAnimation(anim);
+    Stop it after capture: scanLine.clearAnimation();
+-->
+<translate
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fromYDelta="0%p"
+    android:toYDelta="95%p"
+    android:duration="1800"
+    android:interpolator="@android:anim/decelerate_interpolator"
+    android:repeatCount="infinite"
+    android:repeatMode="reverse" />

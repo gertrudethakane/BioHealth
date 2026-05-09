@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Continuous breathing pulse for the outer glow ring.
+    Scales 95 % → 108 % and fades alpha 0.55 → 0.10, then reverses.
+    Start / stop from CaptureActivity alongside the scan-line laser.
+-->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@android:anim/accelerate_decelerate_interpolator">
+
+    <scale
+        android:fromXScale="0.95"
+        android:toXScale="1.08"
+        android:fromYScale="0.95"
+        android:toYScale="1.08"
+        android:pivotX="50%"
+        android:pivotY="50%"
+        android:duration="1100"
+        android:repeatMode="reverse"
+        android:repeatCount="infinite" />
+
+    <alpha
+        android:fromAlpha="0.55"
+        android:toAlpha="0.10"
+        android:duration="1100"
+        android:repeatMode="reverse"
+        android:repeatCount="infinite" />
+
+</set>

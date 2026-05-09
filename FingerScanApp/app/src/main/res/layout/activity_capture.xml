@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Contactless Fingerprint Scanner — white chrome, dark camera viewport.
+
+    Top/bottom bars are white (#F8F8F8) with dark text.
+    The camera viewport shows the live feed; after capture the processed
+    image (black ridges on white, with feature annotations) is shown in
+    iv_captured which overlays the viewport.
+
+    Feature colour legend (rendered into the saved image by FingerprintProcessor):
+      Red   circle  = Ridge Ending
+      Blue  triangle = Bifurcation
+      Green rings   = Core point
+      Orange triangle = Delta
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF">
+
+    <!-- ── Top strip: finger label + progress ─────────────────────────── -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="14dp"
+        android:background="#F8F8F8"
+        android:elevation="2dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_finger_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="LEFT THUMB"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#1A1A1A"
+                android:letterSpacing="0.08" />
+
+            <TextView
+                android:id="@+id/tv_instruction"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Hold finger 3–5 cm above camera · contactless"
+                android:textSize="11sp"
+                android:textColor="#666666"
+                android:paddingTop="2dp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_progress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:text="1 / 5"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#33000000" />
+
+    </LinearLayout>
+
+    <!-- ── Scanner viewport ───────────────────────────────────────────── -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- Live camera preview — user positions finger 3–5 cm above lens -->
+        <androidx.camera.view.PreviewView
+            android:id="@+id/preview_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!--
+            Processed fingerprint result shown briefly after capture:
+            white background, black ridges, coloured feature annotations.
+            Hidden until a frame has been captured and processed.
+        -->
+        <ImageView
+            android:id="@+id/iv_captured"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:background="#FFFFFF"
+            android:visibility="gone" />
+
+        <!-- Animated scan line (sits on camera feed) -->
+        <View
+            android:id="@+id/scan_line"
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:layout_gravity="top"
+            android:background="@drawable/scan_line_gradient"
+            android:visibility="visible" />
+
+        <!-- Required by legacy code — kept invisible -->
+        <View android:id="@+id/ring_glow"   android:layout_width="1dp" android:layout_height="1dp" android:visibility="gone" />
+        <View android:id="@+id/ring_border" android:layout_width="1dp" android:layout_height="1dp" android:visibility="gone" />
+
+        <!-- Corner bracket guides — dark so they're visible on light backgrounds -->
+        <!-- Top-left -->
+        <View android:layout_width="40dp" android:layout_height="5dp"  android:layout_gravity="center" android:layout_marginBottom="130dp" android:layout_marginEnd="130dp"   android:background="#CC333333" />
+        <View android:layout_width="5dp"  android:layout_height="40dp" android:layout_gravity="center" android:layout_marginBottom="90dp"  android:layout_marginEnd="165dp"   android:background="#CC333333" />
+        <!-- Top-right -->
+        <View android:layout_width="40dp" android:layout_height="5dp"  android:layout_gravity="center" android:layout_marginBottom="130dp" android:layout_marginStart="130dp" android:background="#CC333333" />
+        <View android:layout_width="5dp"  android:layout_height="40dp" android:layout_gravity="center" android:layout_marginBottom="90dp"  android:layout_marginStart="165dp" android:background="#CC333333" />
+        <!-- Bottom-left -->
+        <View android:layout_width="40dp" android:layout_height="5dp"  android:layout_gravity="center" android:layout_marginTop="130dp"    android:layout_marginEnd="130dp"   android:background="#CC333333" />
+        <View android:layout_width="5dp"  android:layout_height="40dp" android:layout_gravity="center" android:layout_marginTop="90dp"     android:layout_marginEnd="165dp"   android:background="#CC333333" />
+        <!-- Bottom-right -->
+        <View android:layout_width="40dp" android:layout_height="5dp"  android:layout_gravity="center" android:layout_marginTop="130dp"    android:layout_marginStart="130dp" android:background="#CC333333" />
+        <View android:layout_width="5dp"  android:layout_height="40dp" android:layout_gravity="center" android:layout_marginTop="90dp"     android:layout_marginStart="165dp" android:background="#CC333333" />
+
+        <!--
+            Transparent reference view — marks the exact crop region sent to FingerprintProcessor.
+            Size matches the inner area of the corner brackets (160 × 125 dp, centered).
+            Not visible to the user; read at capture time for coordinate mapping.
+        -->
+        <View
+            android:id="@+id/guide_box"
+            android:layout_width="160dp"
+            android:layout_height="125dp"
+            android:layout_gravity="center"
+            android:background="@android:color/transparent" />
+
+        <!-- Faint fingerprint placement guide -->
+        <ImageView
+            android:id="@+id/iv_fingerprint_icon"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_fingerprint"
+            android:alpha="0.18"
+            android:contentDescription="@null" />
+
+        <!-- Success checkmark shown briefly after a successful capture -->
+        <TextView
+            android:id="@+id/tv_checkmark"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="✓"
+            android:textSize="96sp"
+            android:textStyle="bold"
+            android:textColor="#00C853"
+            android:visibility="gone" />
+
+    </FrameLayout>
+
+    <!-- ── Status / controls ──────────────────────────────────────────── -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#F8F8F8"
+        android:elevation="2dp"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="18dp"
+        android:paddingBottom="20dp">
+
+        <!-- Feature detection result summary (updated after each capture) -->
+        <TextView
+            android:id="@+id/tv_quality"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:text="● WAITING"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="#888888"
+            android:letterSpacing="0.06" />
+
+        <TextView
+            android:id="@+id/tv_tip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="4dp"
+            android:text=""
+            android:textSize="11sp"
+            android:textColor="#FF8800"
+            android:gravity="center"
+            android:visibility="gone" />
+
+        <!-- Primary capture button -->
+        <Button
+            android:id="@+id/btn_capture_now"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="14dp"
+            android:text="CAPTURE FINGER"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.08"
+            android:backgroundTint="#FFFFFF"
+            android:strokeColor="@color/scanner_cyan"
+            android:strokeWidth="1.5"
+            android:textColor="@color/scanner_cyan"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+        <!-- Emergency mode button (hidden by default) -->
+        <Button
+            android:id="@+id/btn_unstable"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:text="PATIENT UNSTABLE"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.08"
+            android:backgroundTint="#FFFFFF"
+            android:strokeColor="#FF6F00"
+            android:strokeWidth="1.5"
+            android:textColor="#FF6F00"
+            android:visibility="gone"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+        <!-- Save-anyway override (hidden by default) -->
+        <Button
+            android:id="@+id/btn_save_anyway"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:text="SAVE ANYWAY"
+            android:textSize="13sp"
+            android:letterSpacing="0.08"
+            android:backgroundTint="#FFFFFF"
+            android:strokeColor="@color/scanner_red"
+            android:strokeWidth="1.5"
+            android:textColor="@color/scanner_red"
+            android:visibility="gone"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+    </LinearLayout>
+
+</LinearLayout>

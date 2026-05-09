@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+@layer base {
+  :root {
+    /* ── Dark Navy Theme (slate-800 base, clearly not black) ── */
+    --background: 217 33% 17%;         /* #1E293B – dark slate-navy        */
+    --foreground: 210 40% 96%;         /* #EEF2F9 – crisp off-white        */
+
+    --card: 216 28% 21%;               /* #243040 – card surface           */
+    --card-foreground: 210 40% 96%;
+
+    --popover: 216 28% 23%;            /* #273448 – popover surface        */
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 210 100% 56%;           /* #1A8FFF – electric blue          */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 190 80% 38%;          /* #0B9BB5 – teal                   */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 215 22% 27%;              /* #2E3B4E – subtle surface         */
+    --muted-foreground: 215 25% 60%;   /* #8A9CC0 – readable cool grey     */
+
+    --accent: 190 80% 38%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;          /* #F34646 – error red              */
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 70% 40%;            /* #22A35A – success green          */
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;             /* #F5A623 – warning amber          */
+    --warning-foreground: 217 33% 17%;
+
+    --border: 215 18% 32%;             /* #3A4A5C – visible border         */
+    --input: 215 22% 27%;
+    --ring: 210 100% 56%;
+
+    --radius: 0.625rem;
+
+    /* Chart colours */
+    --chart-1: 210 100% 56%;           /* blue                             */
+    --chart-2: 190 80% 38%;            /* teal                             */
+    --chart-3: 142 70% 40%;            /* green                            */
+    --chart-4: 0 84% 60%;              /* red                              */
+    --chart-5: 38 92% 50%;             /* amber                            */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* WCAG-compliant focus rings */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background rounded-sm;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
+}
+
+/* ── Utility classes ── */
+@layer utilities {
+  /* Subtle dot-grid background */
+  .bg-grid {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.5) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.5) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Glow effects for result states */
+  .glow-primary {
+    box-shadow: 0 0 24px hsl(var(--primary) / 0.35),
+                0 0 48px hsl(var(--primary) / 0.12);
+  }
+  .glow-success {
+    box-shadow: 0 0 24px hsl(var(--success) / 0.4),
+                0 0 48px hsl(var(--success) / 0.15);
+  }
+  .glow-destructive {
+    box-shadow: 0 0 24px hsl(var(--destructive) / 0.4),
+                0 0 48px hsl(var(--destructive) / 0.15);
+  }
+
+  /* Animated gradient text */
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary)) 0%,
+      hsl(var(--secondary)) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}

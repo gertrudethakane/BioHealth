@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Stroke-only circle — used as the scanner border ring.
+    Set backgroundTint in code to change ring colour by state:
+      Idle    → #666666
+      Scanning→ #00B4D8  (cyan)
+      Ready   → #FFD600  (yellow)
+      Success → #00C853  (green)
+      Blurry  → #FF5252  (red)
+    The white colour here ensures the tint replaces it exactly via SRC_IN.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <stroke
+        android:width="3dp"
+        android:color="#FFFFFF" />
+</shape>

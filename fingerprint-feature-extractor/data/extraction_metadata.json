@@ -1,0 +1,68 @@
+{
+  "total_subjects": 90,
+  "train_subjects": 72,
+  "test_subjects": 18,
+  "total_images": 879,
+  "quality_filtered": 13,
+  "successful_extractions": 866,
+  "failed_extractions": 0,
+  "train_genuine_pairs": 3931,
+  "train_impostor_pairs": 2556,
+  "feature_vector_dim": 128,
+  "quality_threshold": 30,
+  "split_seed": 42,
+  "test_ratio": 0.2,
+  "failed_files": [],
+  "low_quality_files": [
+    {
+      "path": "C:\\xampp\\htdocs\\PROJECT MODEL\\fingerprint-feature-extractor\\scripts\\..\\data\\fvc2000\\DB1_B\\101_1.tif",
+      "quality_score": 26.869512362527026,
+      "reason": "Quality score 26.9 below threshold 30"
+    },
+    {
+      "path": "C:\\xampp\\htdocs\\PROJECT MODEL\\fingerprint-feature-extractor\\scripts\\..\\data\\fvc2000\\DB1_B\\103_2.tif",
+      "quality_score": 24.087029846997428,
+      "reason": "Quality score 24.1 below threshold 30"
+    },
+    {
+      "path": "C:\\xampp\\htdocs\\PROJECT MODEL\\fingerprint-feature-extractor\\scripts\\..\\data\\fvc2000\\DB1_B\\104_2.tif",
+      "quality_score": 27.587061669000573,
+      "reason": "Quality score 27.6 below threshold 30"
+    },
+    {
+      "path": "C:\\xampp\\htdocs\\PROJECT MODEL\\fingerprint-feature-extractor\\scripts\\..\\data\\fvc2000\\DB1_B\\105_1.tif",
+      "quality_score": 22.938570378846514,
+      "reason": "Quality score 22.9 below threshold 30"
+    },
+    {
+      "path": "C:\\xampp\\htdocs\\PROJECT MODEL\\fingerprint-feature-extractor\\scripts\\..\\data\\fvc2000\\DB1_B\\107_2.tif",
+      "quality_score": 21.068161737708753,
+      "reason": "Quality score 21.1 below threshold 30"
+    },
+    {
+      "path": "C:\\xampp\\htdocs\\PROJECT MODEL\\fingerprint-feature-extractor\\scripts\\..\\data\\fvc2000\\DB1_B\\107_7.tif",
+      "quality_score": 25.72165226472847,
+      "reason": "Quality score 25.7 below threshold 30"
+    },
+    {
+      "path": "C:\\xampp\\htdocs\\PROJECT MODEL\\fingerprint-feature-extractor\\scripts\\..\\data\\fvc2002\\DB1_B (2)\\101_1.tif",
+      "quality_score": 26.869512362527026,
+      "reason": "Quality score 26.9 below threshold 30"
+    },
+    {
+      "path": "C:\\xampp\\htdocs\\PROJECT MODEL\\fingerprint-feature-extractor\\scripts\\..\\data\\fvc2002\\DB1_B (2)\\103_2.tif",
+      "quality_score": 24.087029846997428,
+      "reason": "Quality score 24.1 below threshold 30"
+    },
+    {
+      "path": "C:\\xampp\\htdocs\\PROJECT MODEL\\fingerprint-feature-extractor\\scripts\\..\\data\\fvc2002\\DB1_B (2)\\104_2.tif",
+      "quality_score": 27.587061669000573,
+      "reason": "Quality score 27.6 below threshold 30"
+    },
+    {
+      "path": "C:\\xampp\\htdocs\\PROJECT MODEL\\fingerprint-feature-extractor\\scripts\\..\\data\\fvc2002\\DB1_B (2)\\105_1.tif",
+      "quality_score": 22.938570378846514,
+      "reason": "Quality score 22.9 below threshold 30"
+    }
+  ]
+}

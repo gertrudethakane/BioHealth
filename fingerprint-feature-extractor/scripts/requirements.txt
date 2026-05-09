@@ -1,0 +1,16 @@
+pytest
+opencv-python-headless
+numpy
+pandas
+scipy
+scikit-image
+scikit-learn
+flask
+flask-cors
+flask-limiter
+joblib
+cryptography
+sqlalchemy
+python-dotenv
+pyjwt
+pymysql

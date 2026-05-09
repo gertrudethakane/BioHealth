@@ -1,0 +1,30 @@
+[
+    {
+        "merged": "com.fingerscan.app-release-38:/drawable_ic_launcher.xml.flat",
+        "source": "com.fingerscan.app-main-39:/drawable/ic_launcher.xml"
+    },
+    {
+        "merged": "com.fingerscan.app-release-38:/layout_activity_capture.xml.flat",
+        "source": "com.fingerscan.app-main-39:/layout/activity_capture.xml"
+    },
+    {
+        "merged": "com.fingerscan.app-release-38:/layout_item_fingerprint.xml.flat",
+        "source": "com.fingerscan.app-main-39:/layout/item_fingerprint.xml"
+    },
+    {
+        "merged": "com.fingerscan.app-release-38:/drawable_scan_guide.xml.flat",
+        "source": "com.fingerscan.app-main-39:/drawable/scan_guide.xml"
+    },
+    {
+        "merged": "com.fingerscan.app-release-38:/layout_activity_gallery.xml.flat",
+        "source": "com.fingerscan.app-main-39:/layout/activity_gallery.xml"
+    },
+    {
+        "merged": "com.fingerscan.app-release-38:/layout_activity_main.xml.flat",
+        "source": "com.fingerscan.app-main-39:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.fingerscan.app-release-38:/xml_file_paths.xml.flat",
+        "source": "com.fingerscan.app-main-39:/xml/file_paths.xml"
+    }
+]

@@ -1,0 +1,94 @@
+[
+    {
+        "merged": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-debug-40:/drawable_shape_finger_default.xml.flat",
+        "source": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-main-42:/drawable/shape_finger_default.xml"
+    },
+    {
+        "merged": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-debug-40:/drawable_shape_ring.xml.flat",
+        "source": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-main-42:/drawable/shape_ring.xml"
+    },
+    {
+        "merged": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-debug-40:/drawable_scan_corner_tl.xml.flat",
+        "source": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-main-42:/drawable/scan_corner_tl.xml"
+    },
+    {
+        "merged": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-debug-40:/drawable_shape_preview_frame.xml.flat",
+        "source": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-main-42:/drawable/shape_preview_frame.xml"
+    },
+    {
+        "merged": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-debug-40:/drawable_shape_palm.xml.flat",
+        "source": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-main-42:/drawable/shape_palm.xml"
+    },
+    {
+        "merged": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-debug-40:/drawable_ic_fingerprint.xml.flat",
+        "source": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-main-42:/drawable/ic_fingerprint.xml"
+    },
+    {
+        "merged": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-debug-40:/drawable_scan_guide.xml.flat",
+        "source": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-main-42:/drawable/scan_guide.xml"
+    },
+    {
+        "merged": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-debug-40:/drawable_shape_ring_glow.xml.flat",
+        "source": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-main-42:/drawable/shape_ring_glow.xml"
+    },
+    {
+        "merged": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-debug-40:/layout_item_fingerprint.xml.flat",
+        "source": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-main-42:/layout/item_fingerprint.xml"
+    },
+    {
+        "merged": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-debug-40:/drawable_ic_launcher.xml.flat",
+        "source": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-main-42:/drawable/ic_launcher.xml"
+    },
+    {
+        "merged": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-debug-40:/layout_activity_capture.xml.flat",
+        "source": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-main-42:/layout/activity_capture.xml"
+    },
+    {
+        "merged": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-debug-40:/layout_activity_gallery.xml.flat",
+        "source": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-main-42:/layout/activity_gallery.xml"
+    },
+    {
+        "merged": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-debug-40:/drawable_scan_corner_br.xml.flat",
+        "source": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-main-42:/drawable/scan_corner_br.xml"
+    },
+    {
+        "merged": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-debug-40:/drawable_scan_line_gradient.xml.flat",
+        "source": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-main-42:/drawable/scan_line_gradient.xml"
+    },
+    {
+        "merged": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-debug-40:/anim_ring_pulse.xml.flat",
+        "source": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-main-42:/anim/ring_pulse.xml"
+    },
+    {
+        "merged": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-debug-40:/layout_activity_main.xml.flat",
+        "source": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-main-42:/layout/activity_main.xml"
+    },
+    {
+        "merged": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-debug-40:/xml_file_paths.xml.flat",
+        "source": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-main-42:/xml/file_paths.xml"
+    },
+    {
+        "merged": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-debug-40:/drawable_scan_corner_bl.xml.flat",
+        "source": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-main-42:/drawable/scan_corner_bl.xml"
+    },
+    {
+        "merged": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-debug-40:/anim_scan_line_anim.xml.flat",
+        "source": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-main-42:/anim/scan_line_anim.xml"
+    },
+    {
+        "merged": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-debug-40:/layout_scanner_overlay.xml.flat",
+        "source": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-main-42:/layout/scanner_overlay.xml"
+    },
+    {
+        "merged": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-debug-40:/drawable_scan_corner_tr.xml.flat",
+        "source": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-main-42:/drawable/scan_corner_tr.xml"
+    },
+    {
+        "merged": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-debug-40:/drawable_shape_circle_solid.xml.flat",
+        "source": "/home/mpho/.gradle/daemon/8.13/com.fingerscan.app-main-42:/drawable/shape_circle_solid.xml"
+    },
+    {
+        "merged": "com.fingerscan.app-debug-40:/layout_activity_capture.xml.flat",
+        "source": "com.fingerscan.app-main-42:/layout/activity_capture.xml"
+    }
+]

@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="20dp">
+
+        <!-- Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Please Select Finger Then Scan"
+            android:textSize="16sp"
+            android:textColor="#1A1A1A"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="4dp"/>
+
+        <!-- Reader status -->
+        <TextView
+            android:id="@+id/tv_reader_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Reader is off"
+            android:textSize="13sp"
+            android:textColor="#E53935"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="14dp"/>
+
+        <!-- Hand toggle -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="2"
+            android:layout_marginBottom="10dp">
+
+            <Button
+                android:id="@+id/btn_left_hand"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:text="Left Hand"
+                android:textSize="13sp"
+                android:backgroundTint="@color/primary"
+                android:textColor="@android:color/white"
+                style="@style/Widget.MaterialComponents.Button"/>
+
+            <Button
+                android:id="@+id/btn_right_hand"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:text="Right Hand"
+                android:textSize="13sp"
+                android:backgroundTint="@color/surface_variant"
+                android:textColor="@color/text_secondary"
+                style="@style/Widget.MaterialComponents.Button"/>
+        </LinearLayout>
+
+        <!--
+            Hand diagram: 240×230 dp FrameLayout.
+            Children use layout_gravity="top|start" + margins for absolute positioning.
+            For LEFT hand (palm view): thumb=right, pinky=left.
+            For RIGHT hand: the FrameLayout is flipped via scaleX=-1 in code.
+        -->
+        <FrameLayout
+            android:id="@+id/hand_container"
+            android:layout_width="240dp"
+            android:layout_height="230dp"
+            android:layout_marginBottom="10dp">
+
+            <!-- Palm -->
+            <View
+                android:id="@+id/view_palm"
+                android:layout_width="140dp"
+                android:layout_height="68dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="50dp"
+                android:layout_marginTop="158dp"
+                android:background="@drawable/shape_palm"/>
+
+            <!-- Hand label ("left" / "right") on palm -->
+            <TextView
+                android:id="@+id/tv_hand_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="178dp"
+                android:text="left"
+                android:textSize="15sp"
+                android:textColor="@color/primary"
+                android:textStyle="italic"/>
+
+            <!-- Pinky (leftmost for left-hand palm view) -->
+            <View
+                android:id="@+id/btn_pinky"
+                android:layout_width="26dp"
+                android:layout_height="58dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="52dp"
+                android:layout_marginTop="97dp"
+                android:background="@drawable/shape_finger_default"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"/>
+
+            <!-- Ring -->
+            <View
+                android:id="@+id/btn_ring"
+                android:layout_width="28dp"
+                android:layout_height="74dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="82dp"
+                android:layout_marginTop="80dp"
+                android:background="@drawable/shape_finger_default"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"/>
+
+            <!-- Middle (tallest) -->
+            <View
+                android:id="@+id/btn_middle"
+                android:layout_width="28dp"
+                android:layout_height="88dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="114dp"
+                android:layout_marginTop="66dp"
+                android:background="@drawable/shape_finger_default"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"/>
+
+            <!-- Index -->
+            <View
+                android:id="@+id/btn_index"
+                android:layout_width="28dp"
+                android:layout_height="74dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="146dp"
+                android:layout_marginTop="80dp"
+                android:background="@drawable/shape_finger_default"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"/>
+
+            <!-- Thumb (right side of left hand, angled outward) -->
+            <View
+                android:id="@+id/btn_thumb"
+                android:layout_width="34dp"
+                android:layout_height="52dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="188dp"
+                android:layout_marginTop="130dp"
+                android:background="@drawable/shape_finger_default"
+                android:rotation="-28"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"/>
+
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Press the Next Finger After Scanning"
+            android:textSize="13sp"
+            android:textColor="@color/text_secondary"
+            android:gravity="center"
+            android:layout_marginBottom="10dp"/>
+
+        <!-- Capture progress -->
+        <TextView
+            android:id="@+id/tv_captured_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Captured: 0 / 10"
+            android:textSize="13sp"
+            android:textColor="@color/text_secondary"
+            android:gravity="center"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Fingerprint preview -->
+        <FrameLayout
+            android:layout_width="160dp"
+            android:layout_height="190dp"
+            android:background="@drawable/shape_preview_frame"
+            android:layout_marginBottom="6dp">
+
+            <ImageView
+                android:id="@+id/iv_fingerprint_preview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:padding="2dp"/>
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Put your Finger on Bio-Metric Device"
+            android:textSize="12sp"
+            android:textColor="@color/text_secondary"
+            android:gravity="center"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Scan button -->
+        <Button
+            android:id="@+id/btn_scan"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginBottom="10dp"
+            android:text="SCAN FINGERPRINT"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:backgroundTint="@color/primary"
+            android:textColor="@android:color/white"
+            style="@style/Widget.MaterialComponents.Button"/>
+
+        <Button
+            android:id="@+id/btn_gallery"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="VIEW GALLERY"
+            android:textSize="13sp"
+            android:backgroundTint="@color/surface_variant"
+            android:textColor="@color/primary"
+            style="@style/Widget.MaterialComponents.Button"/>
+
+    </LinearLayout>
+</ScrollView>

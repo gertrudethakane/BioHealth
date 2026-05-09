@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Scanner Overlay — sits on top of PreviewView inside the camera FrameLayout.
+    Four dark views surround a transparent scan window, creating a vignette with a
+    clear "hole" through which the camera preview is visible.  Corner brackets and
+    an animated scan line are contained within the scan window.
+
+    Usage in activity_capture.xml:
+        <include layout="@layout/scanner_overlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+    Animate the scan line from CaptureActivity:
+        Animation anim = AnimationUtils.loadAnimation(this, R.anim.scan_line_anim);
+        findViewById(R.id.scan_line).startAnimation(anim);
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:importantForAccessibility="no">
+
+    <!-- ── Vignette: top dark band ── -->
+    <View
+        android:id="@+id/vignette_top"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#99000000"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/scan_window"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- ── Vignette: bottom dark band ── -->
+    <View
+        android:id="@+id/vignette_bottom"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#99000000"
+        app:layout_constraintTop_toBottomOf="@id/scan_window"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- ── Vignette: left dark band (same height as scan window) ── -->
+    <View
+        android:id="@+id/vignette_left"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#99000000"
+        app:layout_constraintTop_toTopOf="@id/scan_window"
+        app:layout_constraintBottom_toBottomOf="@id/scan_window"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/scan_window" />
+
+    <!-- ── Vignette: right dark band (same height as scan window) ── -->
+    <View
+        android:id="@+id/vignette_right"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#99000000"
+        app:layout_constraintTop_toTopOf="@id/scan_window"
+        app:layout_constraintBottom_toBottomOf="@id/scan_window"
+        app:layout_constraintStart_toEndOf="@id/scan_window"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- ══════════════════════════════════════════
+         Scan Window — transparent, camera shows through.
+         Contains the guide border, corner brackets, and scan line.
+         ══════════════════════════════════════════ -->
+    <FrameLayout
+        android:id="@+id/scan_window"
+        android:layout_width="180dp"
+        android:layout_height="240dp"
+        android:background="@android:color/transparent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_bias="0.45">
+
+        <!-- Subtle full-border outline (scan_guide.xml: thin white stroke, no fill) -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/scan_guide" />
+
+        <!-- Corner bracket: top-left -->
+        <ImageView
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_gravity="top|start"
+            android:src="@drawable/scan_corner_tl"
+            android:contentDescription="@null" />
+
+        <!-- Corner bracket: top-right -->
+        <ImageView
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_gravity="top|end"
+            android:src="@drawable/scan_corner_tr"
+            android:contentDescription="@null" />
+
+        <!-- Corner bracket: bottom-left -->
+        <ImageView
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_gravity="bottom|start"
+            android:src="@drawable/scan_corner_bl"
+            android:contentDescription="@null" />
+
+        <!-- Corner bracket: bottom-right -->
+        <ImageView
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_gravity="bottom|end"
+            android:src="@drawable/scan_corner_br"
+            android:contentDescription="@null" />
+
+        <!-- Animated scan line — starts hidden; CaptureActivity starts R.anim.scan_line_anim -->
+        <View
+            android:id="@+id/scan_line"
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:layout_gravity="top"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/scan_line_gradient"
+            android:visibility="visible" />
+
+    </FrameLayout>
+
+    <!-- ── Instruction label below the scan window ── -->
+    <TextView
+        android:id="@+id/tv_overlay_hint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Contactless · hold finger flat 3–5 cm above lens"
+        android:textColor="#CC333333"
+        android:textSize="13sp"
+        android:shadowColor="#99000000"
+        android:shadowRadius="4"
+        android:shadowDx="0"
+        android:shadowDy="1"
+        app:layout_constraintTop_toBottomOf="@id/scan_window"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

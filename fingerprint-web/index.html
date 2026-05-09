@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FingerScan</title>
+  <script>
+    // Redirect immediately — no flash of content
+    const key = localStorage.getItem('fp_api_key');
+    window.location.replace(key ? 'dashboard.html' : 'login.html');
+  </script>
+</head>
+<body></body>
+</html>
